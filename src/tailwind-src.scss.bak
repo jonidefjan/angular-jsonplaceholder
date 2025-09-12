@@ -1,0 +1,4 @@
+/* backup of tailwind-src.scss */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

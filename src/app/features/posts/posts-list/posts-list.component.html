@@ -1,0 +1,89 @@
+<div class="p-4">
+  <h1 class="text-2xl font-bold mb-4">Posts</h1>
+
+  <input
+    aria-label="Buscar posts"
+    class="border p-2 mb-4 w-full"
+    [(ngModel)]="filterValue"
+    placeholder="Buscar por título ou corpo"
+  />
+
+  <div *ngIf="visiblePosts$ | async as allPosts; else loading">
+    <div class="flex items-center justify-between mb-3">
+      <div class="text-sm text-gray-600">Total: {{ allPosts.length }} posts</div>
+      <div class="flex items-center gap-2">
+        <label class="text-sm">Itens por página</label>
+        <select #sizeSelect class="border p-1 rounded" (change)="setPageSize(+sizeSelect.value)">
+          <option value="5">5</option>
+          <option value="10" selected>10</option>
+          <option value="20">20</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+      <div *ngFor="let post of pagedPosts$ | async" class="bg-white rounded shadow p-3">
+        <div class="flex justify-between items-start">
+          <h3 class="font-semibold">{{ post.title }}</h3>
+          <span class="text-xs text-gray-500">#{{ post.id }}</span>
+        </div>
+        <p class="text-sm text-gray-700 mt-2">{{ post.body }}</p>
+        <div class="mt-3 flex items-center gap-2">
+          <a
+            [routerLink]="['/posts', post.id]"
+            class="px-2 py-1 rounded bg-blue-600 text-white text-sm"
+            >Detalhes</a
+          >
+          <button (click)="editPost(post)" class="px-2 py-1 rounded bg-gray-200 text-sm">
+            Editar
+          </button>
+          <button
+            (click)="confirmDelete(post.id)"
+            class="px-2 py-1 rounded bg-red-600 text-white text-sm"
+          >
+            Excluir
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 flex items-center justify-center gap-3">
+      <button
+        (click)="setPage(page() - 1)"
+        [disabled]="page() === 1"
+        class="px-3 py-1 border rounded bg-white"
+      >
+        Anterior
+      </button>
+      <span class="text-sm">Página {{ page() }} de {{ totalPages(allPosts.length) }}</span>
+      <button
+        (click)="setPage(page() + 1)"
+        [disabled]="page() >= totalPages(allPosts.length)"
+        class="px-3 py-1 border rounded bg-white"
+      >
+        Próxima
+      </button>
+    </div>
+  </div>
+
+  <ng-template #loading>
+    <div class="flex justify-center items-center">
+      <span>Carregando...</span>
+    </div>
+  </ng-template>
+
+  <app-confirm-modal
+    *ngIf="deletingId !== null"
+    title="Confirmar exclusão"
+    message="Tem certeza que deseja excluir este post? Esta ação não pode ser desfeita."
+    (confirm)="onConfirmDelete()"
+    (cancel)="onCancelDelete()"
+  ></app-confirm-modal>
+
+  <app-edit-post-modal
+    *ngIf="editingPost"
+    [post]="editingPost"
+    (save)="onSaveEdit($event)"
+    (cancel)="onCancelEdit()"
+  ></app-edit-post-modal>
+</div>

@@ -1,0 +1,30 @@
+/*
+ * Global styles
+ * Assinado: Jonatas Mattos — Front-end Senior (Angular)
+ * Licenciado por: jm77 productions desenvolvimento ltda
+ */
+
+@use 'tailwindcss';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* You can add global styles to this file, and also import other style files */
+
+/* Spinner utility */
+.app-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  border-top-color: rgba(0, 0, 0, 0.6);
+  border-radius: 9999px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

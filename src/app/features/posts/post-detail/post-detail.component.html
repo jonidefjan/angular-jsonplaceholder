@@ -1,0 +1,28 @@
+<div class="p-4">
+  <a routerLink="/posts" class="text-sm text-blue-600">&larr; Voltar</a>
+  <ng-container *ngIf="post$ | async as post; else loading">
+    <h1 class="text-2xl font-bold">{{ post?.title }}</h1>
+    <p class="mb-4">{{ post?.body }}</p>
+
+    <section>
+      <h2 class="text-xl font-semibold mb-2">Comentários</h2>
+      <div *ngIf="comments$ | async as comments; else cLoading">
+        <ul>
+          <li *ngFor="let c of comments" class="border p-2 mb-2">
+            <div class="font-medium">
+              {{ c.name }} — <span class="text-sm">{{ c.email }}</span>
+            </div>
+            <p>{{ c.body }}</p>
+          </li>
+        </ul>
+      </div>
+      <ng-template #cLoading>
+        <div>Carregando comentários...</div>
+      </ng-template>
+    </section>
+  </ng-container>
+
+  <ng-template #loading>
+    <div>Carregando post...</div>
+  </ng-template>
+</div>
