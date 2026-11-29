@@ -5,7 +5,6 @@
     "ng": "ng",
     "start": "ng serve",
     "dev": "ng serve --configuration development",
-    "build:tailwind": "npx tailwindcss -i ./src/tailwind-src.scss -o ./src/styles-tailwind.css --minify",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",

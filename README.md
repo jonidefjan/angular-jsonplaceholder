@@ -1,58 +1,66 @@
-# Angular Teste
-
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.1.
-
-## Development server
-
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
 # Angular JSONPlaceholder
 
-Resumo rápido
+[![CI](https://github.com/jonidefjan/angular-jsonplaceholder/actions/workflows/ci.yml/badge.svg)](https://github.com/jonidefjan/angular-jsonplaceholder/actions/workflows/ci.yml)
+![Angular](https://img.shields.io/badge/Angular_20-DD0031?logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-- App Angular que consome a API pública JSONPlaceholder para gerenciar Posts e Comentários.
-- Implementações notáveis: cache otimista em memória, desfazer exclusão via toast, modais acessíveis, loaders e paginação cliente.
+Gerenciador de posts e comentários que consome a API pública [JSONPlaceholder](https://jsonplaceholder.typicode.com).
 
-Como rodar (desenvolvimento)
+## Destaques
 
-1. Instale dependências (uma vez):
+- **Atualização otimista:** criar, editar e excluir mudam a tela na hora. Se a API falhar, a mudança é desfeita.
+- **Desfazer exclusão:** o post some na hora e um toast oferece "Desfazer". A exclusão só vai para a API depois de 5 segundos.
+- **Cache em memória** de posts e comentários, sem requisições repetidas.
+- **Acessibilidade:** modais com foco gerenciado e toasts com texto para leitores de tela.
+- Paginação no cliente, com escolha de itens por página.
+- SSR com prerender da listagem; o detalhe do post é renderizado no navegador.
 
-```powershell
-cd 'C:\Users\jonid\Documents\Testes\angular-test\angular-jsonplaceholder'
+## Stack
+
+Angular 20 (standalone, zoneless) · RxJS · Tailwind CSS · Angular SSR · Jasmine e Karma
+
+## Como rodar
+
+Pré-requisito: Node.js 20 ou mais recente.
+
+```bash
 npm install
+npm run dev     # http://localhost:4200
 ```
 
-2. Inicie o servidor de desenvolvimento:
+| Script | O que faz |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm test` | Testes unitários (Karma) |
+| `npm run build` | Build de produção com SSR |
 
-```powershell
-npm run dev
+Para rodar os testes uma vez, sem abrir o navegador:
+
+```bash
+npx ng test --watch=false --browsers=ChromeHeadless
 ```
 
-Abra http://localhost:4200/ no navegador.
+## Testes
 
-Testes manuais importantes
+Os testes cobrem as regras do `PostsService` e do `ToastService`, com a API simulada pelo `HttpTestingController`:
 
-- Fluxo excluir → desfazer:
+- cache de posts e comentários;
+- inserção, edição e exclusão otimistas, e o rollback quando a API falha;
+- exclusão com prazo: desfazer cancela o `DELETE`, e uma falha devolve o post à lista;
+- toasts que somem sozinhos, toasts fixos e a ação de desfazer.
 
-  - Excluir um post. Aparecerá um toast com o botão `Desfazer`.
-  - Ao clicar `Desfazer` (ou pressionar Enter quando focado), a remoção é cancelada imediatamente.
-  - Se não desfizer em até 5s, a exclusão é enviada ao servidor.
+## Estrutura
 
-- Paginação e itens por página:
+```
+src/app/
+  core/models/        Post e Comment
+  core/services/      PostsService: cache, atualização otimista, desfazer
+  features/posts/     listagem (com paginação) e detalhe
+  shared/             modais de confirmação e edição, toast
+```
 
-  - Use o seletor `Itens por página` para alterar quantos posts são exibidos por página.
-  - Use `Anterior` / `Próxima` para navegar entre páginas.
+---
 
-Arquivos importantes
-
-- `src/app/core/services/posts.service.ts` — cache otimista, soft-delete/restore.
-- `src/app/features/posts` — listagem e detalhe. `posts-list` tem paginação cliente.
-- `src/app/shared/toast` — componente e serviço de toast com ação/desfazer e suporte `srText`.
-
-Assinado: Jonatas Mattos — Front-end Senior (Angular) — Licenciado por: jm77 productions desenvolvimento ltda
+Jonatas Mattos · jm77 productions
